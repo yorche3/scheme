@@ -169,7 +169,9 @@
   (test-equal "sift-down should keep the frequencies"
               (frequencies '(1 9 8 3 4 7 6)) (frequencies (vector->list arr))))
 
-(let* ((arr (vector 1 9 8 3))
+;; La raíz 9 ya cumple el heap: el único nodo que lo viola es el 1, que tiene
+;; solo hijo izquierdo (índice 3 de 4), que es lo que el sift-down debe reparar.
+(let* ((arr (vector 9 1 8 3))
        (r (sift-down arr 4 1)))
   (test-assert "sift-down should handle a node with only a left child"
                (and (vector? r) (heap-property? r 4))))
