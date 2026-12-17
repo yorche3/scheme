@@ -12,7 +12,7 @@ Racket no se utiliza como equivalente de MIT/GNU Scheme o Guile en este director
 | ------ | ----------- |
 | [`core/`](core/) | Implementaciones de los módulos Core del roadmap. |
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `unit_test/calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -71,6 +71,13 @@ guile --no-auto-compile -s data_structures_basics_tests_guile.scm
 ```bash
 cd core/algorithms/data_structures_advanced/test
 guile --no-auto-compile -s data_structures_advanced_tests_guile.scm
+```
+
+### Efficient Sort tests
+
+```bash
+cd core/algorithms/efficient_sort/test
+guile --no-auto-compile -s efficient_sort_tests_guile.scm
 ```
 
 ---
