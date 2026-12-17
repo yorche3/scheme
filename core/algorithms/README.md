@@ -2,7 +2,7 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **Scheme**: ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan de forma **funcional**: reciben una lista de enteros y devuelven una lista nueva ordenada (las listas de Scheme son inmutables). El caso nulo se representa con `#f` como indicador de fallo (no se lanzan excepciones), porque `'()` es la única lista vacía y no se distingue de `null`.
+Los módulos de esta fase trabajan de forma **funcional**: `naive_sort` recibe una lista de enteros y devuelve una lista nueva ordenada (las listas de Scheme son inmutables) y `efficient_sort` recibe un vector de enteros y devuelve un vector nuevo, sin mutar la entrada. El caso nulo se representa con `#f` como indicador de fallo (no se lanzan excepciones): en los módulos con listas, `'()` es la única lista vacía y no se distingue de `null`; en `efficient_sort`, `#f` nunca se confunde con el vector vacío `#()`.
 
 ---
 
@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan de forma **funcional**: reciben una lista de 
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `guile` (SRFI-64) y `mit-scheme` + `scmunit` | 24 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `guile` (SRFI-64) | 85 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `guile` (SRFI-64) | 149 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `guile` (SRFI-64) | 332 | ✅ |
 
 ---
 
@@ -35,12 +36,19 @@ algorithms/
 │   ├── test/
 │   │   └── data_structures_basics_tests_guile.scm # GNU Guile + SRFI-64
 │   └── README.md
-└── data_structures_advanced/                  # 07_Data_Structures_Advanced
+├── data_structures_advanced/                  # 07_Data_Structures_Advanced
+│   ├── .gitignore                             # *.log
+│   ├── src/
+│   │   └── data_structures_advanced.scm       # R7RS library: Node, TreeNode, BinaryTree, GraphNode, Graph
+│   ├── test/
+│   │   └── data_structures_advanced_tests_guile.scm # GNU Guile + SRFI-64
+│   └── README.md
+└── efficient_sort/                            # 08_Efficient_Sort
     ├── .gitignore                             # *.log
     ├── src/
-    │   └── data_structures_advanced.scm       # R7RS library: Node, TreeNode, BinaryTree, GraphNode, Graph
+    │   └── efficient_sort.scm                 # Quick, Merge, Heap y rojo-negro + nodo `<red-black-node>`
     ├── test/
-    │   └── data_structures_advanced_tests_guile.scm # GNU Guile + SRFI-64
+    │   └── efficient_sort_tests_guile.scm     # GNU Guile + SRFI-64
     └── README.md
 ```
 
@@ -59,8 +67,8 @@ algorithms/
 | **Módulo fuente** | Un único `src/<modulo>.scm` con funciones `define`, como `numbers.scm` |
 | **API** | Una función por algoritmo: `(selection-sort arr)`, `(bubble-sort arr)`, `(insertion-sort arr)` |
 | **Naming** | `kebab-case` en la API (convención de Scheme); los nombres `snake_case` de la especificación se conservan en los casos y en el mensaje del contrato |
-| **Inmutabilidad** | Las listas son inmutables: los algoritmos construyen una lista nueva y las pruebas no necesitan copias |
-| **Nulabilidad** | `#f` como indicador de fallo; la lista vacía es `'()` |
+| **Inmutabilidad** | Las listas son inmutables: los algoritmos construyen una lista nueva y las pruebas no necesitan copias. En `efficient_sort` el vector de entrada tampoco se muta: la salida es un vector nuevo |
+| **Nulabilidad** | `#f` como indicador de fallo; la lista vacía es `'()` y el vector vacío, `#()` |
 | **Mensajes de aserción** | Nombre del caso o del `testcase` con el formato `"{algorithm} should sort {caso}"` (scmunit no admite mensajes por aserción) |
 | **Verificación estática** | No hay compilador previo: la comprobación es la carga del módulo por las suites. Guile avisa `possibly unbound variable` al autocompilar suites con `(load "../src/…")`; se evita con `--no-auto-compile` |
 | **Artefactos** | `*.log` (registros que escriben las suites) — ignorados por el `.gitignore` del módulo |
@@ -83,6 +91,10 @@ guile --no-auto-compile -s data_structures_basics_tests_guile.scm
 # Data Structures Advanced Tests
 cd ../../data_structures_advanced/test
 guile --no-auto-compile -s data_structures_advanced_tests_guile.scm
+
+# Efficient Sort Tests
+cd ../../efficient_sort/test
+guile --no-auto-compile -s efficient_sort_tests_guile.scm
 ```
 
 ---
